@@ -153,6 +153,11 @@ import {
   FieldTitle
 } from "./ui/Field";
 
+import { HoverCard,
+  HoverCardContent,
+  HoverCardTrigger
+} from "./ui/HoverCard";
+
 import { Input } from "./ui/Input";
 
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./ui/InputGroup";
@@ -275,6 +280,9 @@ export {
          FieldSeparator,
          FieldSet,
          FieldTitle,
+         HoverCard,
+         HoverCardContent,
+         HoverCardTrigger,
          Input,
          InputGroup,
          InputGroupAddon,

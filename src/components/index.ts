@@ -176,6 +176,16 @@ import { Kbd, KbdGroup } from "./ui/Kbd";
 
 import { Label } from "./ui/Label";
 
+import { Menubar,
+  MenubarContent,
+  MenubarGroup,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarTrigger
+} from "./ui/Menubar";
+
 import {
   Popover,
   PopoverContent,
@@ -313,6 +323,14 @@ export {
          Kbd,
          KbdGroup,
          Label,
+         Menubar,
+         MenubarContent,
+         MenubarGroup,
+         MenubarItem,
+         MenubarMenu,
+         MenubarSeparator,
+         MenubarShortcut,
+         MenubarTrigger,
          Popover,
          PopoverContent,
          PopoverDescription,

@@ -1,19 +1,27 @@
-import { Kbd, KbdGroup } from "@Components/index"
+import { Menubar, MenubarContent, MenubarGroup, MenubarItem, MenubarMenu, MenubarSeparator, MenubarShortcut, MenubarTrigger } from "@Components/index"
 
 
 function App() {
 
   return (
-      <div className="flex flex-col items-center gap-4">
-      <p className="text-sm text-muted-foreground">
-        Use{" "}
-        <KbdGroup>
-          <Kbd>Ctrl + B</Kbd>
-          <Kbd>Ctrl + K</Kbd>
-        </KbdGroup>{" "}
-        to open the command palette
-      </p>
-    </div>
+      <Menubar>
+        <MenubarMenu>
+          <MenubarTrigger>File</MenubarTrigger>
+          <MenubarContent>
+            <MenubarGroup>
+              <MenubarItem>
+                New Tab <MenubarShortcut>⌘T</MenubarShortcut>
+              </MenubarItem>
+              <MenubarItem>New Window</MenubarItem>
+            </MenubarGroup>
+            <MenubarSeparator />
+            <MenubarGroup>
+              <MenubarItem>Share</MenubarItem>
+              <MenubarItem>Print</MenubarItem>
+            </MenubarGroup>
+          </MenubarContent>
+        </MenubarMenu>
+      </Menubar>
   )
 }
   

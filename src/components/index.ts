@@ -72,7 +72,22 @@ import {
   CollapsibleTrigger
 } from "./ui/Collapsible";
 
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList
+} from "./ui/Combobox";
+
+import { Input } from "./ui/Input";
+
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./ui/InputGroup";
+
 import { Separator } from "./ui/Separator";
+
+import { Textarea } from "./ui/TextArea";
 
 export { 
          Button, 
@@ -119,5 +134,17 @@ export {
          Collapsible,
          CollapsibleContent,
          CollapsibleTrigger,
+         Combobox,
+         ComboboxContent,
+         ComboboxEmpty,
+         ComboboxInput,
+         ComboboxItem,
+         ComboboxList,
+         Input,
+         InputGroup,
+         InputGroupAddon,
+         InputGroupButton,
+         InputGroupInput,
          Separator,
+         Textarea,
         };

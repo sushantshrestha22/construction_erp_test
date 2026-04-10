@@ -1,21 +1,28 @@
-import { Button, Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@Components/index"
-import { Heart } from "lucide-react"
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet, Input, Switch } from "@Components/index"
 
 function App() {
 
   return (
-      <Empty>
-        <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <Heart />
-          </EmptyMedia>
-          <EmptyTitle>No data</EmptyTitle>
-          <EmptyDescription>No data found</EmptyDescription>
-        </EmptyHeader>
-        <EmptyContent>
-          <Button>Add data</Button>
-        </EmptyContent>
-      </Empty>
+      <FieldSet>
+        <FieldLegend>Profile</FieldLegend>
+        <FieldDescription>This appears on invoices and emails.</FieldDescription>
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor="name">Full name</FieldLabel>
+            <Input id="name" autoComplete="off" placeholder="Evil Rabbit" />
+            <FieldDescription>This appears on invoices and emails.</FieldDescription>
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="username">Username</FieldLabel>
+            <Input id="username" autoComplete="off" aria-invalid />
+            <FieldError>Choose another username.</FieldError>
+          </Field>
+          <Field orientation="horizontal">
+            <Switch id="newsletter" />
+            <FieldLabel htmlFor="newsletter">Subscribe to the newsletter</FieldLabel>
+          </Field>
+        </FieldGroup>
+      </FieldSet>
   )
 }
   

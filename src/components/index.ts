@@ -140,9 +140,24 @@ import {
   EmptyTitle
 } from "./ui/Empty";
 
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSeparator,
+  FieldSet,
+  FieldTitle
+} from "./ui/Field";
+
 import { Input } from "./ui/Input";
 
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./ui/InputGroup";
+
+import { Label } from "./ui/Label";
 
 import {
   Popover,
@@ -154,6 +169,8 @@ import {
 } from "./ui/Popover";
 
 import { Separator } from "./ui/Separator";
+
+import { Switch } from "./ui/Switch";
 
 import { Textarea } from "./ui/TextArea";
 
@@ -248,11 +265,22 @@ export {
          EmptyHeader,
          EmptyMedia,
          EmptyTitle,
+         Field,
+         FieldContent,
+         FieldDescription,
+         FieldError,
+         FieldGroup,
+         FieldLabel,
+         FieldLegend,
+         FieldSeparator,
+         FieldSet,
+         FieldTitle,
          Input,
          InputGroup,
          InputGroupAddon,
          InputGroupButton,
          InputGroupInput,
+         Label,
          Popover,
          PopoverContent,
          PopoverDescription,
@@ -260,5 +288,6 @@ export {
          PopoverTitle,
          PopoverTrigger,
          Separator,
+         Switch,
          Textarea,
         };

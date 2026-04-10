@@ -66,6 +66,12 @@ import {
 
 import { Checkbox } from "./ui/Checkbox";
 
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger
+} from "./ui/Collapsible";
+
 import { Separator } from "./ui/Separator";
 
 export { 
@@ -110,5 +116,8 @@ export {
          CarouselNext,
          CarouselPrevious,
          Checkbox,
+         Collapsible,
+         CollapsibleContent,
+         CollapsibleTrigger,
          Separator,
         };

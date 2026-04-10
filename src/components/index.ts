@@ -108,6 +108,8 @@ import {
   DialogTitle
 } from "./ui/Dialog";
 
+import { DirectionProvider } from "./ui/Direction";
+
 import { Input } from "./ui/Input";
 
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./ui/InputGroup";
@@ -194,6 +196,7 @@ export {
          DialogDescription,
          DialogHeader,
          DialogTitle,
+         DirectionProvider,
          Input,
          InputGroup,
          InputGroupAddon,

@@ -56,6 +56,14 @@ import {
   CardTitle
 } from "./ui/Card";
 
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious
+} from "./ui/Carousel";
+
 import { Separator } from "./ui/Separator";
 
 export { 
@@ -94,5 +102,10 @@ export {
          CardFooter,
          CardHeader,
          CardTitle, 
+         Carousel,
+         CarouselContent,
+         CarouselItem,
+         CarouselNext,
+         CarouselPrevious,
          Separator,
         };

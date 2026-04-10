@@ -1,21 +1,19 @@
-import { Button, Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@Components/index"
-import { Heart } from "lucide-react"
+import { Kbd, KbdGroup } from "@Components/index"
+
 
 function App() {
 
   return (
-      <Item>
-        <ItemMedia variant="icon">
-          <Heart />
-        </ItemMedia>
-        <ItemContent>
-          <ItemTitle>Title</ItemTitle>
-          <ItemDescription>Description</ItemDescription>
-        </ItemContent>
-        <ItemActions>
-          <Button>Action</Button>
-        </ItemActions>
-      </Item>
+      <div className="flex flex-col items-center gap-4">
+      <p className="text-sm text-muted-foreground">
+        Use{" "}
+        <KbdGroup>
+          <Kbd>Ctrl + B</Kbd>
+          <Kbd>Ctrl + K</Kbd>
+        </KbdGroup>{" "}
+        to open the command palette
+      </p>
+    </div>
   )
 }
   

@@ -172,6 +172,8 @@ import { Item,
   ItemTitle
 } from "./ui/Item";
 
+import { Kbd, KbdGroup } from "./ui/Kbd";
+
 import { Label } from "./ui/Label";
 
 import {
@@ -308,6 +310,8 @@ export {
          ItemDescription,
          ItemMedia,
          ItemTitle,
+         Kbd,
+         KbdGroup,
          Label,
          Popover,
          PopoverContent,

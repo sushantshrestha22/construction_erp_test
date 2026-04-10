@@ -94,6 +94,13 @@ import {
 } from "./ui/Command";
 
 import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuTrigger
+} from "./ui/ContextMenu";
+
+import {
   Dialog,
   DialogContent,
   DialogDescription,
@@ -169,6 +176,10 @@ export {
          CommandList,
          CommandSeparator,
          CommandShortcut,
+         ContextMenu,
+         ContextMenuContent,
+         ContextMenuItem,
+         ContextMenuTrigger,
          Dialog,
          DialogContent,
          DialogDescription,

@@ -38,6 +38,13 @@ import {
   BreadcrumbSeparator
 } from "./ui/BreadCrumb";
 
+import { 
+    ButtonGroup,
+    ButtonGroupText,
+    ButtonGroupSeparator
+} from "./ui/ButtonGroup";
+
+import { Separator } from "./ui/Separator";
 
 export { 
          Button, 
@@ -63,4 +70,8 @@ export {
          BreadcrumbLink,
          BreadcrumbPage,
          BreadcrumbSeparator,
+         ButtonGroup,
+         ButtonGroupText,
+         ButtonGroupSeparator,
+         Separator
         };

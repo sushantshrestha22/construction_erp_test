@@ -27,6 +27,8 @@ import {
   AvatarFallback,
 } from "./ui/Avatar";
 
+import { Badge } from "./ui/Badge";
+
 export { 
          Button, 
          Alert, 
@@ -44,4 +46,5 @@ export {
          Avatar,
          AvatarImage,
          AvatarFallback,
+         Badge
         };

@@ -121,6 +121,16 @@ import {
   DrawerTrigger
 } from "./ui/Drawer";
 
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger
+} from "./ui/DropdownMenu";
+
 import { Input } from "./ui/Input";
 
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./ui/InputGroup";
@@ -216,6 +226,13 @@ export {
          DrawerHeader,
          DrawerTitle,
          DrawerTrigger,
+         DropdownMenu,
+         DropdownMenuContent,
+         DropdownMenuGroup,
+         DropdownMenuItem,
+         DropdownMenuLabel,
+         DropdownMenuSeparator,
+         DropdownMenuTrigger,
          Input,
          InputGroup,
          InputGroupAddon,

@@ -12,6 +12,12 @@ export default defineConfig({
     resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      "@Components": path.resolve(__dirname, "./src/components"),
+      "@Utils": path.resolve(__dirname, "./src/utils"),
+      "@Assets": path.resolve(__dirname, "./src/assets"),
+      "@Hooks": path.resolve(__dirname, "./src/hooks"),
+      "@Styles": path.resolve(__dirname, "./src/styles"),
+      "@Types": path.resolve(__dirname, "./src/types"),
     },
   },
 

@@ -1,16 +1,19 @@
-import { NativeSelect, NativeSelectOption } from "@Components/index"
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@Components/index"
 
 
 function App() {
 
   return (
-      <NativeSelect>
-        <NativeSelectOption value="">Select a fruit</NativeSelectOption>
-        <NativeSelectOption value="apple">Apple</NativeSelectOption>
-        <NativeSelectOption value="banana">Banana</NativeSelectOption>
-        <NativeSelectOption value="blueberry">Blueberry</NativeSelectOption>
-        <NativeSelectOption value="pineapple">Pineapple</NativeSelectOption>
-      </NativeSelect>
+      <NavigationMenu>
+        <NavigationMenuList>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Item One</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <NavigationMenuLink>Link</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
   )
 }
   

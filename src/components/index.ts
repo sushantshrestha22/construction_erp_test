@@ -192,6 +192,15 @@ import { NativeSelect,
 } from "./ui/NativeSelect";
 
 import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger
+} from "./ui/NavigationMenu";
+
+import {
   Popover,
   PopoverContent,
   PopoverDescription,
@@ -339,6 +348,12 @@ export {
          NativeSelect,
          NativeSelectOptGroup,
          NativeSelectOption,
+         NavigationMenu,
+         NavigationMenuContent,
+         NavigationMenuItem,
+         NavigationMenuLink,
+         NavigationMenuList,
+         NavigationMenuTrigger,
          Popover,
          PopoverContent,
          PopoverDescription,

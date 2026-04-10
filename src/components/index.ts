@@ -112,6 +112,15 @@ import { Input } from "./ui/Input";
 
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./ui/InputGroup";
 
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger
+} from "./ui/Popover";
+
 import { Separator } from "./ui/Separator";
 
 import { Textarea } from "./ui/TextArea";
@@ -190,6 +199,12 @@ export {
          InputGroupAddon,
          InputGroupButton,
          InputGroupInput,
+         Popover,
+         PopoverContent,
+         PopoverDescription,
+         PopoverHeader,
+         PopoverTitle,
+         PopoverTrigger,
          Separator,
          Textarea,
         };

@@ -164,6 +164,14 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "
 
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "./ui/InputOTP";
 
+import { Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle
+} from "./ui/Item";
+
 import { Label } from "./ui/Label";
 
 import {
@@ -294,6 +302,12 @@ export {
          InputOTPGroup,
          InputOTPSeparator,
          InputOTPSlot,
+         Item,
+         ItemActions,
+         ItemContent,
+         ItemDescription,
+         ItemMedia,
+         ItemTitle,
          Label,
          Popover,
          PopoverContent,

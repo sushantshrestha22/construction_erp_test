@@ -186,6 +186,11 @@ import { Menubar,
   MenubarTrigger
 } from "./ui/Menubar";
 
+import { NativeSelect,
+  NativeSelectOptGroup,
+  NativeSelectOption
+} from "./ui/NativeSelect";
+
 import {
   Popover,
   PopoverContent,
@@ -331,6 +336,9 @@ export {
          MenubarSeparator,
          MenubarShortcut,
          MenubarTrigger,
+         NativeSelect,
+         NativeSelectOptGroup,
+         NativeSelectOption,
          Popover,
          PopoverContent,
          PopoverDescription,

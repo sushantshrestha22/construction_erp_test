@@ -46,6 +46,16 @@ import {
 
 import { Calendar } from "./ui/Calendar";
 
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle
+} from "./ui/Card";
+
 import { Separator } from "./ui/Separator";
 
 export { 
@@ -77,5 +87,12 @@ export {
          ButtonGroupText,
          ButtonGroupSeparator,
          Calendar,
+         Card,
+         CardAction,
+         CardContent,
+         CardDescription,
+         CardFooter,
+         CardHeader,
+         CardTitle, 
          Separator,
         };

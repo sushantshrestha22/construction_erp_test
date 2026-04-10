@@ -1,22 +1,21 @@
-import { Calendar } from "@Components/index"
-import React from "react"
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@Components/index"
 
 function App() {
-  
-  const [date, setDate] = React.useState<Date | undefined>(new Date())
 
   return (
-    <h1 className="text-3xl font-bold text-blue-500">
-      Tailwind v4 working 
-       <div className="flex min-h-svh flex-col items-center justify-center">
-      <Calendar
-        mode="single"
-        selected={date}
-        onSelect={setDate}
-        className="rounded-lg border"
-      />
-    </div>
-    </h1>
+      <Card>
+        <CardHeader>
+          <CardTitle>Card Title</CardTitle>
+          <CardDescription>Card Description</CardDescription>
+          <CardAction>Card Action</CardAction>
+        </CardHeader>
+        <CardContent>
+          <p>Card Content</p>
+        </CardContent>
+        <CardFooter>
+          <p>Card Footer</p>
+        </CardFooter>
+      </Card>
   )
 }
   

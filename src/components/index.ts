@@ -29,6 +29,16 @@ import {
 
 import { Badge } from "./ui/Badge";
 
+import {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator
+} from "./ui/BreadCrumb";
+
+
 export { 
          Button, 
          Alert, 
@@ -46,5 +56,11 @@ export {
          Avatar,
          AvatarImage,
          AvatarFallback,
-         Badge
+         Badge,
+         Breadcrumb,
+         BreadcrumbList,
+         BreadcrumbItem,
+         BreadcrumbLink,
+         BreadcrumbPage,
+         BreadcrumbSeparator,
         };

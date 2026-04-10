@@ -81,6 +81,26 @@ import {
   ComboboxList
 } from "./ui/Combobox";
 
+import {
+  Command,
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+  CommandShortcut
+} from "./ui/Command";
+
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle
+} from "./ui/Dialog";
+
 import { Input } from "./ui/Input";
 
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./ui/InputGroup";
@@ -140,6 +160,20 @@ export {
          ComboboxInput,
          ComboboxItem,
          ComboboxList,
+         Command,
+         CommandDialog,
+         CommandEmpty,
+         CommandGroup,
+         CommandInput,
+         CommandItem,
+         CommandList,
+         CommandSeparator,
+         CommandShortcut,
+         Dialog,
+         DialogContent,
+         DialogDescription,
+         DialogHeader,
+         DialogTitle,
          Input,
          InputGroup,
          InputGroupAddon,

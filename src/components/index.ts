@@ -131,6 +131,15 @@ import {
   DropdownMenuTrigger
 } from "./ui/DropdownMenu";
 
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle
+} from "./ui/Empty";
+
 import { Input } from "./ui/Input";
 
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./ui/InputGroup";
@@ -233,6 +242,12 @@ export {
          DropdownMenuLabel,
          DropdownMenuSeparator,
          DropdownMenuTrigger,
+         Empty,
+         EmptyContent,
+         EmptyDescription,
+         EmptyHeader,
+         EmptyMedia,
+         EmptyTitle,
          Input,
          InputGroup,
          InputGroupAddon,

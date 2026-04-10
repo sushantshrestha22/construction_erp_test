@@ -1,25 +1,21 @@
-import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@Components/index"
+import { Button, Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@Components/index"
+import { Heart } from "lucide-react"
 
 function App() {
 
   return (
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="outline">Open</Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent>
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
-            <DropdownMenuItem>Profile</DropdownMenuItem>
-            <DropdownMenuItem>Billing</DropdownMenuItem>
-          </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuGroup>
-            <DropdownMenuItem>Team</DropdownMenuItem>
-            <DropdownMenuItem>Subscription</DropdownMenuItem>
-          </DropdownMenuGroup>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      <Empty>
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <Heart />
+          </EmptyMedia>
+          <EmptyTitle>No data</EmptyTitle>
+          <EmptyDescription>No data found</EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <Button>Add data</Button>
+        </EmptyContent>
+      </Empty>
   )
 }
   

@@ -1,4 +1,4 @@
-import { Button } from "./ui/Button";
+import { Button, buttonVariants } from "./ui/Button";
 
 import {
   Alert,
@@ -44,10 +44,13 @@ import {
     ButtonGroupSeparator
 } from "./ui/ButtonGroup";
 
+import { Calendar } from "./ui/Calendar";
+
 import { Separator } from "./ui/Separator";
 
 export { 
          Button, 
+         buttonVariants,
          Alert, 
          AlertAction, 
          AlertDescription, 
@@ -73,5 +76,6 @@ export {
          ButtonGroup,
          ButtonGroupText,
          ButtonGroupSeparator,
-         Separator
+         Calendar,
+         Separator,
         };

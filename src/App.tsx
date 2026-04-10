@@ -1,13 +1,14 @@
-import { AspectRatio } from "@Components/index"
+import { Avatar, AvatarFallback, AvatarImage,  } from "@Components/index"
 
 function App() {
   return (
     <h1 className="text-3xl font-bold text-blue-500">
       Tailwind v4 working 
        <div className="flex min-h-svh flex-col items-center justify-center">
-      <AspectRatio ratio={16 / 9}>
-        Ratio
-      </AspectRatio>
+      <Avatar>
+      <AvatarImage src="https://github.com/shadcn.png" />
+      <AvatarFallback>CN</AvatarFallback>
+    </Avatar>
     </div>
     </h1>
   )

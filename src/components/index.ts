@@ -21,6 +21,12 @@ import { AlertDialog,
 
 import { AspectRatio } from "./ui/AspectRatio";
 
+import { 
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+} from "./ui/Avatar";
+
 export { 
          Button, 
          Alert, 
@@ -34,5 +40,8 @@ export {
          AlertDialog,
          AlertDialogTrigger,
          AlertDialogContent,
-         AspectRatio
+         AspectRatio,
+         Avatar,
+         AvatarImage,
+         AvatarFallback,
         };

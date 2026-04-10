@@ -64,6 +64,8 @@ import {
   CarouselPrevious
 } from "./ui/Carousel";
 
+import { Checkbox } from "./ui/Checkbox";
+
 import { Separator } from "./ui/Separator";
 
 export { 
@@ -107,5 +109,6 @@ export {
          CarouselItem,
          CarouselNext,
          CarouselPrevious,
+         Checkbox,
          Separator,
         };

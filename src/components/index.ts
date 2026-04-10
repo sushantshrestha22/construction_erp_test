@@ -11,5 +11,21 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "./ui/Accordion";
+import { AlertDialog,
+  AlertDialogTrigger,
+  AlertDialogContent,
+} from "./ui/AlertDialog";
 
-export { Button, Alert, AlertAction, AlertDescription, AlertTitle, Accordion, AccordionContent, AccordionItem, AccordionTrigger };
+export { Button, 
+         Alert, 
+         AlertAction, 
+         AlertDescription, 
+         AlertTitle, 
+         Accordion, 
+         AccordionContent, 
+         AccordionItem, 
+         AccordionTrigger,
+         AlertDialog,
+         AlertDialogTrigger,
+         AlertDialogContent
+        };

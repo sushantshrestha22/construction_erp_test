@@ -110,6 +110,17 @@ import {
 
 import { DirectionProvider } from "./ui/Direction";
 
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger
+} from "./ui/Drawer";
+
 import { Input } from "./ui/Input";
 
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./ui/InputGroup";
@@ -197,6 +208,14 @@ export {
          DialogHeader,
          DialogTitle,
          DirectionProvider,
+         Drawer,
+         DrawerClose,
+         DrawerContent,
+         DrawerDescription,
+         DrawerFooter,
+         DrawerHeader,
+         DrawerTitle,
+         DrawerTrigger,
          Input,
          InputGroup,
          InputGroupAddon,

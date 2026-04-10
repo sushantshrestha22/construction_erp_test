@@ -1,22 +1,28 @@
 import { Button } from "./ui/Button";
+
 import {
   Alert,
   AlertAction,
   AlertDescription,
   AlertTitle,
 } from "./ui/Alert";
+
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "./ui/Accordion";
+
 import { AlertDialog,
   AlertDialogTrigger,
   AlertDialogContent,
 } from "./ui/AlertDialog";
 
-export { Button, 
+import { AspectRatio } from "./ui/AspectRatio";
+
+export { 
+         Button, 
          Alert, 
          AlertAction, 
          AlertDescription, 
@@ -27,5 +33,6 @@ export { Button,
          AccordionTrigger,
          AlertDialog,
          AlertDialogTrigger,
-         AlertDialogContent
+         AlertDialogContent,
+         AspectRatio
         };

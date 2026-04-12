@@ -209,6 +209,16 @@ import {
   PopoverTrigger
 } from "./ui/Popover";
 
+import { 
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious
+} from "./ui/Pagination";
+
 import { Separator } from "./ui/Separator";
 
 import { Switch } from "./ui/Switch";
@@ -354,6 +364,13 @@ export {
          NavigationMenuLink,
          NavigationMenuList,
          NavigationMenuTrigger,
+         Pagination,
+         PaginationContent,
+         PaginationEllipsis,
+         PaginationItem,
+         PaginationLink,
+         PaginationNext,
+         PaginationPrevious,
          Popover,
          PopoverContent,
          PopoverDescription,

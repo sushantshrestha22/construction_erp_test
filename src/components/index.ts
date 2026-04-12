@@ -240,6 +240,16 @@ import { Select,
 
 import { Separator } from "./ui/Separator";
 
+import { Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger
+} from "./ui/Sheet";
+
 import { Switch } from "./ui/Switch";
 
 import { Textarea } from "./ui/TextArea";
@@ -411,6 +421,14 @@ export {
          SelectTrigger,
          SelectValue,
          Separator,
+         Sheet,
+         SheetClose,
+         SheetContent,
+         SheetDescription,
+         SheetFooter,
+         SheetHeader,
+         SheetTitle,
+         SheetTrigger,
          Switch,
          Textarea,
         };

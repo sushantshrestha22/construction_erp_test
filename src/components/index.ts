@@ -219,6 +219,8 @@ import {
   PaginationPrevious
 } from "./ui/Pagination";
 
+import { Progress } from "./ui/Progress";
+
 import { Separator } from "./ui/Separator";
 
 import { Switch } from "./ui/Switch";
@@ -377,6 +379,7 @@ export {
          PopoverHeader,
          PopoverTitle,
          PopoverTrigger,
+         Progress,
          Separator,
          Switch,
          Textarea,

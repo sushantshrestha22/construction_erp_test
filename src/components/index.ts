@@ -228,6 +228,8 @@ import { ResizableHandle,
   ResizablePanelGroup
 } from "./ui/Resizable";
 
+import { ScrollArea, ScrollBar } from "./ui/ScrollArea";
+
 import { Separator } from "./ui/Separator";
 
 import { Switch } from "./ui/Switch";
@@ -392,6 +394,8 @@ export {
          ResizableHandle,
          ResizablePanel,
          ResizablePanelGroup,
+         ScrollArea, 
+         ScrollBar,
          Separator,
          Switch,
          Textarea,

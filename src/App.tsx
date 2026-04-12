@@ -1,14 +1,12 @@
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@Components/index"
+import { ScrollArea } from "@Components/index"
 
 
 function App() {
 
   return (
-      <ResizablePanelGroup orientation="horizontal">
-        <ResizablePanel>One</ResizablePanel>
-        <ResizableHandle />
-        <ResizablePanel>Two</ResizablePanel>
-      </ResizablePanelGroup>
+      <ScrollArea className="h-[200px] w-[350px] rounded-md border p-4">
+        Your scrollable content here.
+      </ScrollArea>
   )
 }
   

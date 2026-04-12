@@ -221,6 +221,8 @@ import {
 
 import { Progress } from "./ui/Progress";
 
+import { RadioGroup, RadioGroupItem } from "./ui/RadioGroup";
+
 import { Separator } from "./ui/Separator";
 
 import { Switch } from "./ui/Switch";
@@ -380,6 +382,8 @@ export {
          PopoverTitle,
          PopoverTrigger,
          Progress,
+         RadioGroup, 
+         RadioGroupItem,
          Separator,
          Switch,
          Textarea,

@@ -230,6 +230,14 @@ import { ResizableHandle,
 
 import { ScrollArea, ScrollBar } from "./ui/ScrollArea";
 
+import { Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from "./ui/Select";
+
 import { Separator } from "./ui/Separator";
 
 import { Switch } from "./ui/Switch";
@@ -396,6 +404,12 @@ export {
          ResizablePanelGroup,
          ScrollArea, 
          ScrollBar,
+         Select,
+         SelectContent,
+         SelectGroup,
+         SelectItem,
+         SelectTrigger,
+         SelectValue,
          Separator,
          Switch,
          Textarea,

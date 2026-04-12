@@ -1,12 +1,21 @@
-import { ScrollArea } from "@Components/index"
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@Components/index"
 
 
 function App() {
 
   return (
-      <ScrollArea className="h-[200px] w-[350px] rounded-md border p-4">
-        Your scrollable content here.
-      </ScrollArea>
+      <Select>
+        <SelectTrigger className="w-[180px]">
+          <SelectValue placeholder="Theme" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectItem value="light">Light</SelectItem>
+            <SelectItem value="dark">Dark</SelectItem>
+            <SelectItem value="system">System</SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
   )
 }
   

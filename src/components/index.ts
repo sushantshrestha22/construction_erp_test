@@ -223,6 +223,11 @@ import { Progress } from "./ui/Progress";
 
 import { RadioGroup, RadioGroupItem } from "./ui/RadioGroup";
 
+import { ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup
+} from "./ui/Resizable";
+
 import { Separator } from "./ui/Separator";
 
 import { Switch } from "./ui/Switch";
@@ -384,6 +389,9 @@ export {
          Progress,
          RadioGroup, 
          RadioGroupItem,
+         ResizableHandle,
+         ResizablePanel,
+         ResizablePanelGroup,
          Separator,
          Switch,
          Textarea,

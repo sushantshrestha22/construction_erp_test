@@ -302,6 +302,8 @@ import {
 
 import { Textarea } from "./ui/TextArea";
 
+import { Toggle } from "./ui/Toggle";
+
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/Tooltip";
 
 export {
@@ -508,6 +510,7 @@ export {
   TabsTrigger,
   Textarea,
   Toaster,
+  Toggle,
   Tooltip,
   TooltipContent,
   TooltipProvider,

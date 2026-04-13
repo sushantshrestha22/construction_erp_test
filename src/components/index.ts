@@ -279,6 +279,8 @@ import { Slider } from "./ui/Slider";
 
 import { Toaster } from "./ui/Sonner";
 
+import { Spinner } from "./ui/Spinner";
+
 import { Switch } from "./ui/Switch";
 
 import { Textarea } from "./ui/TextArea";
@@ -474,6 +476,7 @@ export {
   SidebarTrigger,
   Skeleton,
   Slider,
+  Spinner,
   Switch,
   Textarea,
   Toaster, 

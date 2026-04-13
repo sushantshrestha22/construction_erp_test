@@ -1,9 +1,19 @@
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@Components/index"
+
+
 function App() {
+
   return (
-    <h1 className="text-3xl font-bold text-blue-500">
-      Tailwind v4 working 
-    </h1>
+      <Sheet>
+        <SheetTrigger>Open</SheetTrigger>
+        <SheetContent>
+          <SheetHeader>
+            <SheetTitle>Are you absolutely sure?</SheetTitle>
+            <SheetDescription>This action cannot be undone.</SheetDescription>
+          </SheetHeader>
+        </SheetContent>
+      </Sheet>
   )
 }
-
+  
 export default App

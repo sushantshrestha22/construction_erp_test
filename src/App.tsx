@@ -1,10 +1,14 @@
-import { Toggle } from "@Components/index"
+import { ToggleGroup, ToggleGroupItem } from "@Components/index"
 
 
 function App() {
 
   return (
-    <Toggle>Toggle</Toggle>
+    <ToggleGroup type="single">
+      <ToggleGroupItem value="a">A</ToggleGroupItem>
+      <ToggleGroupItem value="b">B</ToggleGroupItem>
+      <ToggleGroupItem value="c">C</ToggleGroupItem>
+    </ToggleGroup>
   )
 }
 

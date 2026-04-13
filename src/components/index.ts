@@ -304,6 +304,8 @@ import { Textarea } from "./ui/TextArea";
 
 import { Toggle } from "./ui/Toggle";
 
+import { ToggleGroup, ToggleGroupItem } from "./ui/ToggleGroup";
+
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/Tooltip";
 
 export {
@@ -511,6 +513,8 @@ export {
   Textarea,
   Toaster,
   Toggle,
+  ToggleGroup, 
+  ToggleGroupItem,
   Tooltip,
   TooltipContent,
   TooltipProvider,

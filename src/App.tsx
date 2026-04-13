@@ -1,78 +1,61 @@
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import PublicRoute from "./routes/public.route";
-import { lazy, Suspense } from "react";
-import AuthLayout from "./components/common/AuthLayout";
-import Error from "./components/common/Error";
-import NotFound from "./components/common/NotFound";
+"use client"
 
+import { toast } from "sonner"
 
-const Dashboard = lazy(() => import("./views/Dashboard"));
+import { Button } from "@Components/index";
 
-const withSuspense = (Component: any) => (
-  <Suspense fallback={<>
-    loading...
-  </>}>
-    <Component />
-  </Suspense>
-);
-
-const withAuthSuspense = (Component: any) => (
-  <Suspense fallback={<>
-    loading...
-  </>}>
-    <Component />
-  </Suspense>
-);
-
-const authRoutes: any[] = [
-  {
-    element: <AuthLayout />,
-    errorElement: <Error />,
-    children: [
-      // {
-      //   path: "/login",
-      //   element: withAuthSuspense(LoginForm),
-      // },
-      // {
-      //   path: "/forget-password",
-      //   element: withAuthSuspense(ForgetPassword),
-      // },
-      // {
-      //   path: "/reset-password/:id",
-      //   element: withAuthSuspense(ResetPassword),
-      // },
-        {
-        path: "/",
-        element: withAuthSuspense(Dashboard),
-      },
-    ],
-  },
-  {
-    element: <NotFound />,
-    path: "*",
-  },
-];
-
-const router = createBrowserRouter([
-  // {
-  //   element: (
-  //     <GlobalProtectedRoute />
-  //   ),
-  //   errorElement: <Error />,
-  //   children: adminOnlyRoutes,
-  // },
-  {
-    element: (
-      <PublicRoute />
-    ),
-    children: authRoutes,
-  },
-]);
-
-
-
-const App = () => {
-  return <RouterProvider router={router} />;
-};
-
-export default App;
+export default function SonnerTypes() {
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Button variant="outline" onClick={() => toast("Event has been created")}>
+        Default
+      </Button>
+      <Button
+        variant="outline"
+        onClick={() => toast.success("Event has been created")}
+      >
+        Success
+      </Button>
+      <Button
+        variant="outline"
+        onClick={() =>
+          toast.info("Be at the area 10 minutes before the event time")
+        }
+      >
+        Info
+      </Button>
+      <Button
+        variant="outline"
+        onClick={() =>
+          toast.warning("Event start time cannot be earlier than 8am")
+        }
+      >
+        Warning
+      </Button>
+      <Button
+        variant="outline"
+        onClick={() => toast.error("Event has not been created")}
+      >
+        Error
+      </Button>
+      <Button
+        variant="outline"
+        onClick={() => {
+          toast.promise<{ name: string }>(
+            () =>
+              new Promise((resolve) =>
+                setTimeout(() => resolve({ name: "Event" }), 2000)
+              ),
+            {
+              loading: "Loading...",
+              success: (data) => `${data.name} has been created`,
+              error: "Error",
+            }
+          )
+        }}
+      >
+        Promise
+      </Button>
+    </div>
+  )
+}

@@ -275,6 +275,10 @@ import {
 
 import { Skeleton } from "./ui/Skeleton";
 
+import { Slider } from "./ui/Slider";
+
+import { Toaster } from "./ui/Sonner";
+
 import { Switch } from "./ui/Switch";
 
 import { Textarea } from "./ui/TextArea";
@@ -469,8 +473,10 @@ export {
   SidebarProvider, 
   SidebarTrigger,
   Skeleton,
+  Slider,
   Switch,
   Textarea,
+  Toaster, 
   Tooltip,
   TooltipContent,
   TooltipProvider,

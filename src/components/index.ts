@@ -283,6 +283,15 @@ import { Spinner } from "./ui/Spinner";
 
 import { Switch } from "./ui/Switch";
 
+import { Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow
+} from "./ui/Table";
+
 import { Textarea } from "./ui/TextArea";
 
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/Tooltip";
@@ -478,6 +487,13 @@ export {
   Slider,
   Spinner,
   Switch,
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
   Textarea,
   Toaster, 
   Tooltip,

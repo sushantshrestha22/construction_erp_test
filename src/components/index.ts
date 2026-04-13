@@ -283,7 +283,8 @@ import { Spinner } from "./ui/Spinner";
 
 import { Switch } from "./ui/Switch";
 
-import { Table,
+import {
+  Table,
   TableBody,
   TableCaption,
   TableCell,
@@ -291,6 +292,13 @@ import { Table,
   TableHeader,
   TableRow
 } from "./ui/Table";
+
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger
+} from "./ui/Tabs";
 
 import { Textarea } from "./ui/TextArea";
 
@@ -481,7 +489,7 @@ export {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarProvider, 
+  SidebarProvider,
   SidebarTrigger,
   Skeleton,
   Slider,
@@ -494,8 +502,12 @@ export {
   TableHead,
   TableHeader,
   TableRow,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
   Textarea,
-  Toaster, 
+  Toaster,
   Tooltip,
   TooltipContent,
   TooltipProvider,

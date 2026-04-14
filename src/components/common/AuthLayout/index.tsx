@@ -39,7 +39,7 @@ export default function Layout() {
                       ) : (
                         "U"
                       )} */}
-                        John
+                        JD
                     </AvatarFallback>
                   </Avatar>
 
@@ -48,7 +48,7 @@ export default function Layout() {
 {/*                       
                       {user?.name}{" "}
                        */}
-                       John
+                       John Doe
                     </span>
                     <span className="text-left capitalize text-accent">
 {/*                       

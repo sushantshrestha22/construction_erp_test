@@ -1,15 +1,7 @@
-import { ToggleGroup, ToggleGroupItem } from "@Components/index"
-
+import HookDemo from "@/pages/HookDemo"
 
 function App() {
-
-  return (
-    <ToggleGroup type="single">
-      <ToggleGroupItem value="a">A</ToggleGroupItem>
-      <ToggleGroupItem value="b">B</ToggleGroupItem>
-      <ToggleGroupItem value="c">C</ToggleGroupItem>
-    </ToggleGroup>
-  )
+  return <HookDemo />
 }
 
 export default App

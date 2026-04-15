@@ -1,7 +1,7 @@
-import UtilsDemo from "@/pages/UtilsDemo"
+import TypographyDemo from "@/pages/TypographyDemo"
 
 function App() {
-  return <UtilsDemo />
+  return <TypographyDemo />
 }
 
 export default App

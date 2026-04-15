@@ -4,7 +4,7 @@ import * as React from "react"
 import { type VariantProps } from "class-variance-authority"
 import { ToggleGroup as ToggleGroupPrimitive } from "radix-ui"
 
-import { cn } from "@/lib/utils"
+import { cn } from "@Utils/cn"
 import { toggleVariants } from "@Components/ui/Toggle"
 
 const ToggleGroupContext = React.createContext<

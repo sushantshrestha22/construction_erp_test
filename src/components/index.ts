@@ -308,6 +308,8 @@ import { ToggleGroup, ToggleGroupItem } from "./ui/ToggleGroup";
 
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/Tooltip";
 
+import { Typography } from "./ui/Typography";
+
 export {
   Button,
   buttonVariants,
@@ -518,5 +520,6 @@ export {
   Tooltip,
   TooltipContent,
   TooltipProvider,
-  TooltipTrigger
+  TooltipTrigger,
+  Typography
 };

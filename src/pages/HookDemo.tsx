@@ -41,7 +41,7 @@ export default function HookDemo() {
       {/* Debounce */}
       <div>
         <h2 className="font-semibold">useDebounce</h2>
-        <Input
+        <Input 
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Type to debounce..."

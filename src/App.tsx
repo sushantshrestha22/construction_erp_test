@@ -1,19 +1,7 @@
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@Components/index"
-
+import HookDemo from "@/pages/HookDemo"
 
 function App() {
-
-  return (
-      <Sheet>
-        <SheetTrigger>Open</SheetTrigger>
-        <SheetContent>
-          <SheetHeader>
-            <SheetTitle>Are you absolutely sure?</SheetTitle>
-            <SheetDescription>This action cannot be undone.</SheetDescription>
-          </SheetHeader>
-        </SheetContent>
-      </Sheet>
-  )
+  return <HookDemo />
 }
-  
+
 export default App

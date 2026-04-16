@@ -1,7 +1,7 @@
-import TypographyDemo from "@/pages/TypographyDemo"
+import ThemeDemo from "@/pages/ThemeDemo"
 
 function App() {
-  return <TypographyDemo />
+  return <ThemeDemo />
 }
 
 export default App

@@ -26,7 +26,8 @@
       "@Assets/*": ["./src/assets/*"],
       "@Hooks/*": ["./src/hooks/*"],
       "@Styles/*": ["./src/styles/*"],
-      "@Types/*": ["./src/types/*"]
+      "@Types/*": ["./src/types/*"],
+      "@Providers/*": ["./src/providers/*"]
     },
 
     /* Linting */

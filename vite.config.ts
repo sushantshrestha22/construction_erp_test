@@ -18,6 +18,7 @@ export default defineConfig({
       "@Hooks": path.resolve(__dirname, "./src/hooks"),
       "@Styles": path.resolve(__dirname, "./src/styles"),
       "@Types": path.resolve(__dirname, "./src/types"),
+      "@Providers": path.resolve(__dirname, "./src/providers"),
     },
   },
 

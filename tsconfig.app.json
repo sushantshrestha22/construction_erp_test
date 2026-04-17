@@ -22,11 +22,12 @@
     "paths": {
       "@/*": ["./src/*"],
       "@Components/*": ["./src/components/*"],
-      "@Utils/*": ["./src/utils/*"],
+      "@Utils/*": ["src/lib/utils/*"],
       "@Assets/*": ["./src/assets/*"],
       "@Hooks/*": ["./src/hooks/*"],
       "@Styles/*": ["./src/styles/*"],
-      "@Types/*": ["./src/types/*"]
+      "@Types/*": ["./src/types/*"],
+      "@Providers/*": ["./src/providers/*"]
     },
 
     /* Linting */

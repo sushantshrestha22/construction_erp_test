@@ -1,7 +1,7 @@
-import HookDemo from "@/pages/HookDemo"
+import ZustandDemo from "@/pages/ZustandDemo"
 
 function App() {
-  return <HookDemo />
+  return <ZustandDemo />
 }
 
 export default App

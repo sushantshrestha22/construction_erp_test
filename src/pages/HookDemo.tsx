@@ -7,9 +7,11 @@ import {
   useCopyToClipboard,
   useLocalStorage,
   usePrevious,
+  useClearLocalStorage,
+  useRemoveLocalStorageItem,
 } from "@Hooks/index"
-import { Button } from "@Components/index"
-import { Input } from "@Components/index"
+import { Button, Input } from "@Components/index"
+
 
 export default function HookDemo() {
   // debounce
@@ -33,6 +35,11 @@ export default function HookDemo() {
 
   // previous
   const prevInput = usePrevious(input)
+
+  // localStorage utilities
+  const { clearAll } = useClearLocalStorage()
+  const { removeItem } = useRemoveLocalStorageItem()
+  const [deleteKey, setDeleteKey] = useState("")
 
   return (
     <div className="p-6 space-y-6">
@@ -95,6 +102,22 @@ export default function HookDemo() {
           Copy
         </Button>
         <p>{copied ? "Copied!" : ""}</p>
+      </div>
+
+      {/* Local Storage Utilities */}
+      <div>
+        <h2 className="font-semibold">Local Storage Utilities</h2>
+        <Button onClick={clearAll}>
+          Clear All
+        </Button>
+        <Input
+          value={deleteKey}
+          onChange={(e) => setDeleteKey(e.target.value)}
+          placeholder="Enter key to delete..."
+        />
+        <Button onClick={() => removeItem(deleteKey)}>
+          Remove Item
+        </Button>
       </div>
     </div>
   )

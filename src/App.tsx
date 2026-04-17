@@ -1,7 +1,7 @@
-import CounterDemo from "@/pages/ZustandDemo"
+import ZustandDemo from "@/pages/ZustandDemo"
 
 function App() {
-  return <CounterDemo />
+  return <ZustandDemo />
 }
 
 export default App

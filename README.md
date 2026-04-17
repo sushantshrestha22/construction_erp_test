@@ -42,8 +42,6 @@ src/
 ├── lib/utils/         # Utility functions
 ├── providers/         # Context providers (theme)
 ├── store/             # Zustand stores
-├── styles/            # Global styles
-└── pages/             # Demo/testing pages
 ```
 
 ---

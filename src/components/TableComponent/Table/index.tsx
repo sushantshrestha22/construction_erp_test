@@ -1,4 +1,10 @@
 import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "@Components/index";
+import {
   flexRender,
   getCoreRowModel,
   getFilteredRowModel,
@@ -7,17 +13,13 @@ import {
   useReactTable,
   type ColumnDef,
 } from "@tanstack/react-table";
-import { CSVLink } from "react-csv";
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from "@Components/index";
-import { useReactToPrint } from "react-to-print";
 import { Download, Printer, Settings2 } from "lucide-react";
+import { CSVLink } from "react-csv";
+import { useReactToPrint } from "react-to-print";
 
 import {
+  Button, buttonVariants,
+  Input,
   Table,
   TableBody,
   TableCell,
@@ -25,12 +27,10 @@ import {
   TableHeader,
   TableRow,
 } from "@Components/index";
-import { Input } from "@Components/index";
-import { useState, useEffect, useCallback, useRef } from "react";
-import { Button, buttonVariants } from "@Components/index";
-import { Link, useSearchParams } from "react-router-dom";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 // import { CreateVehicleDialog } from "@/dialog/vehicle/create";
-import { DataTablePagination } from "../data-table-pagination";
+import type { TeamData } from "@Types/types";
 import { cn } from "@Utils/cn";
 import { closestCenter, DndContext } from "@dnd-kit/core";
 import {
@@ -38,7 +38,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import SortableRows from "../../common/DragAndDrop/sortable_row";
-import type { TeamData } from "@Types/types";
+import { DataTablePagination } from "../data-table-pagination";
 
 interface DataTableProps {
   columns: ColumnDef<any>[];
@@ -46,13 +46,11 @@ interface DataTableProps {
   items?: TeamData[];
   handleDragEnd?: any;
   data: any[];
-  createPath: string;
-  titleLink?: string;
   showExport?: boolean;
-  sortingName?: any;
   heads?: any[];
   tableHeading?: string;
-  refetch?: () => Promise<any>;
+  sortingName?: string;
+  refetch?: () => void;
   meta?: TQueryMeta;
   pageSize?: number; // Optional prop to set default page size
   dialogTitle?: string;
@@ -79,7 +77,6 @@ export function DataTables({
   searchOnlyHide = false,
   columns,
   data,
-  createPath,
   sortingName,
   meta,
   heads,
@@ -92,12 +89,13 @@ export function DataTables({
     searchParams.get("search") || "",
   );
 
-  const [sorting, setSorting] = useState([
-    {
-      id: sortingName,
-      desc: true,
-    },
-  ]);
+  const [sorting, setSorting] = useState<{
+      id: string; 
+      desc: boolean 
+    }[]>(
+    sortingName ? [{ id: sortingName,
+       desc: true }] : []
+  );
 
   const [pagination, setPagination] = useState({
     pageIndex: 0,
@@ -248,8 +246,8 @@ export function DataTables({
         {filterComponent}
 
         <div
-          className={`w-full flex py-2 items-end ${
-            searchOnlyHide ? "justify-end" : " justify-between "
+          className={`w-full flex py-2 items-center ${
+            searchOnlyHide ? "justify-end" : "justify-between"
           }`}
         >
           <Input
@@ -260,39 +258,30 @@ export function DataTables({
               searchOnlyHide ? "hidden" : ""
             }`}
           />
-          {/* <Button variant="outline">Export</Button> */}
-          <div className="flex items-center gap-2">
-            {showExport && (
+            
               <div className="flex items-center gap-2">
                 <Button
-                  onClick={handlePrint}
                   variant="outline"
                   size="sm"
-                  className="flex h-8 items-center gap-2"
+                  onClick={handlePrint}
+                  className="h-9 border-border text-muted-foreground hover:bg-muted font-bold uppercase tracking-widest text-[10px] rounded-none"
                 >
-                  <Printer className="size-4" /> Print
+                  <Printer className="w-4 h-4 mr-2" /> Print
                 </Button>
-                {heads && heads.length > 0 && (
-                  <CSVLink
-                    data={filteredData}
-                    headers={heads}
-                    filename={"data.csv"}
-                    className={cn(
-                      buttonVariants({ size: "sm", variant: "outline" }),
-                      "flex h-8 items-center gap-2",
-                    )}
-                  >
-                    <Download className="size-4" />
-                    Export CSV
-                  </CSVLink>
+            {showExport && heads && heads.length > 0 && (
+              <CSVLink
+                data={filteredData}
+                headers={heads}
+                filename={"data.csv"}
+                className={cn(
+                  buttonVariants({ size: "sm", variant: "outline" }),
+                  "h-9 border-border text-muted-foreground hover:bg-muted font-bold uppercase tracking-widest text-[10px] rounded-none flex items-center gap-2",
                 )}
-              </div>
+              >
+                <Download className="size-4" />
+                Export CSV
+              </CSVLink>
             )}
-            <Link to={createPath} className={`${createPath ? "" : "hidden"}`}>
-              <Button size="sm" variant="outline">
-                Create
-              </Button>
-            </Link>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button size="sm" variant="outline" className="capitalize">
@@ -329,17 +318,16 @@ export function DataTables({
           <span>Table Export - {new Date().toLocaleDateString()}</span>
         </div>
         <Table className="">
-          <TableHeader>
+          <TableHeader className="bg-muted/30 dark:bg-zinc-900/50 border-b border-border">
             {table?.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id}>
-                <TableHead className="bg-primary text-primary-foreground text-center max-w-[200px] place-items-center">
+              <TableRow key={headerGroup.id} className="hover:bg-transparent border-none">
+                <TableHead className="text-muted-foreground dark:text-slate-400 text-center font-bold h-11 uppercase tracking-wider text-[12px] border-none w-16">
                   S.N
                 </TableHead>
                 {headerGroup.headers.map((header) => {
                   return (
                     <TableHead
-                      className="bg-primary text-primary-foreground max-w-[200px] text-center
-                      "
+                      className="text-muted-foreground dark:text-slate-400 text-left font-bold h-11 uppercase tracking-wider text-[12px] border-none px-4"
                       key={header.id}
                     >
                       {header.isPlaceholder
@@ -382,8 +370,9 @@ export function DataTables({
                     <TableRow
                       key={row.id}
                       data-state={row.getIsSelected() && "selected"}
+                      className="hover:bg-muted/50 transition-colors border-b border-border"
                     >
-                      <TableCell className="text-center font-medium">
+                      <TableCell className="text-center font-medium py-4">
                         {meta
                           ? (meta.page - 1) * meta.take + index + 1
                           : row.index + 1}
@@ -391,9 +380,9 @@ export function DataTables({
                       {row.getVisibleCells().map((cell) => (
                         <TableCell
                           key={cell.id}
-                          className="overflow-hidden text-ellipsis whitespace-nowrap  h-10 place-items-center "
+                          className="py-4 px-4"
                         >
-                          <div className=" truncate max-w-[200px] overflow-hidden text-ellipsis">
+                          <div className="flex justify-start">
                             {flexRender(
                               cell.column.columnDef.cell,
                               cell.getContext(),

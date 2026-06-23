@@ -1,18 +1,33 @@
-import { SidebarProvider, SidebarTrigger } from "@Components/index";
-import { Link } from "react-router-dom";
+import { useLogout } from "@/hooks/useLogout";
+import { ThemeToggle } from "@Components/common/ThemeToggle";
+import { AppSidebar } from "@Components/HOC/AppSidebar";
 import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  SidebarProvider,
+  SidebarTrigger,
 } from "@Components/index";
-import { Avatar, AvatarFallback, AvatarImage } from "@Components/index";
-import { AppSidebar } from "@Components/HOC/AppSidebar";
+import { Link, Outlet, useNavigate } from "react-router-dom";
 // import { Container } from "@/components/common/container";
 
 export default function Layout() {
+  const navigate = useNavigate();
+  const { logout, isLoading } = useLogout();
+
+  async function logoutUser(): Promise<void> {
+    try {
+      await logout();
+      navigate("/login");
+    } catch (error) { }
+  }
+
   return (
     <>
       <SidebarProvider className="">
@@ -21,7 +36,9 @@ export default function Layout() {
           <div className="flex justify-between items-center p-4 border-b border-gray-200 sticky top-0 bg-background z-50">
             <SidebarTrigger className="" />
 
-            <DropdownMenu>
+            <div className="flex items-center gap-2">
+              <ThemeToggle />
+              <DropdownMenu>
                 <DropdownMenuTrigger className="flex items-center cursor-pointer gap-2">
                   <Avatar>
                     <AvatarImage
@@ -39,33 +56,33 @@ export default function Layout() {
                       ) : (
                         "U"
                       )} */}
-                        JD
+                      JD
                     </AvatarFallback>
                   </Avatar>
 
                   <section className="flex flex-col text-xs ">
                     <span className={`font-semibold text-left`}>
-{/*                       
+                      {/*                       
                       {user?.name}{" "}
                        */}
-                       John Doe
+                      John Doe
                     </span>
                     <span className="text-left capitalize text-accent">
-{/*                       
+                      {/*                       
                       {" "}
                       {user?.role}
                        */}
-                       Author
+                      Author
                     </span>
                   </section>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>
                   <DropdownMenuLabel className="capitalize">
-{/*                     
+                    {/*                     
                     {" "}
                     {user?.name || "setting"}{" "}
                      */}
-                     John
+                    John
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem>
@@ -73,23 +90,25 @@ export default function Layout() {
                   </DropdownMenuItem>
                   {/* {user?.role === "admin" ||
                   user?.permissions.includes(PermissionOptions.ACTIVITY_LOGS_READ) ? ( */}
-                    <DropdownMenuItem>
-                      <Link to={`/activity-log`}>Activity Log</Link>
-                    </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <Link to={`/activity-log`}>Activity Log</Link>
+                  </DropdownMenuItem>
                   {/* ) : null} */}
 
                   <DropdownMenuItem
-                    // onClick={logoutUser}
-                    className={`w-full cursor-pointer`}
+                    onClick={logoutUser}
+                    className={`w-full ${isLoading ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
+                    disabled={isLoading}
                   >
-                    Logout
+                    {isLoading ? "Logging out..." : "Logout"}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
+            </div>
           </div>
-          {/* <Container className="p-4">
+          <div className="p-8">
             <Outlet />
-          </Container> */}
+          </div>
         </main>
       </SidebarProvider>
     </>

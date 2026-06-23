@@ -277,3 +277,19 @@ export interface PieChartProps {
   data: any[];
   colors?: string[];
 }
+
+export type FieldType = 'text' | 'email' | 'password' | 'textarea' | 'select' | 'multiselect' | 'checkbox' | 'editor';
+
+export interface FieldOption {
+  label: string;
+  value: string;
+}
+
+export interface FieldConfig {
+  name: string;
+  label: string;
+  type: FieldType;
+  placeholder?: string;
+  description?: string;
+  options?: FieldOption[]; // For select type
+}

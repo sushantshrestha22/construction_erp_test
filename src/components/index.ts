@@ -1,4 +1,5 @@
 import { Button, buttonVariants } from "./ui/Button";
+import { Select2, select2Styles } from "./ui/Select2";
 
 import {
   Alert,
@@ -537,5 +538,8 @@ export {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-  Typography
+  Typography,
+  Select2,
+  select2Styles,
+
 };

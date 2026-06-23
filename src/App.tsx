@@ -4,13 +4,14 @@ import "@/lib/i18n"
 
 import { useTranslation } from "react-i18next"
 import { LanguageToggle } from "@/components/common/LanguageToggle"
+import PostForm from "@/components/PostForm"
 
 function App() {
   const { t, i18n } = useTranslation()
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      
+    <div className="min-h-screen bg-background text-foreground pb-12">
+
       {/* Top-right toggle */}
       <div className="flex justify-end p-4">
         <LanguageToggle />
@@ -34,6 +35,12 @@ function App() {
             {t("auth:logout")}
           </button>
         </div>
+      </div>
+
+
+      {/* Render the Form Component */}
+      <div className="mt-12 px-4">
+        <PostForm />
       </div>
 
     </div>

@@ -12,7 +12,12 @@ export function useFetch<T = unknown>(url: string) {
       try {
         setLoading(true)
         const res = await fetch(url)
-        const json = await res.json()
+        const contentType = res.headers.get("content-type");
+        const json = contentType?.includes("application/json") ? await res.json() : null;
+
+        if (!res.ok) {
+          throw new Error(json?.message || `Request failed: ${res.status}`);
+        }
 
         if (mounted) setData(json)
       } catch (err) {

@@ -86,7 +86,7 @@ const PieChart: React.FC<PieChartProps> = ({
                         fill={colors[0]}
                         animationDuration={1500}
                     >
-                        {animData.map((entry, index) => (
+                        {animData.map((_, index) => (
                             <Cell
                                 key={`cell-${index}`}
                                 fill={colors[index % colors.length]}

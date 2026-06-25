@@ -2,9 +2,9 @@
 import * as yup from 'yup';
 import { useState } from 'react';
 import { DynamicForm } from '@/components/FormComponent/Form';
-import BarChart from '@/components/Charts/barchart';
-import LineChart from '@/components/Charts/linechart';
-import PieChart from '@/components/Charts/piechart';
+import Barchart from '@/components/Charts/barchart'
+import { FilterComponent } from '@/components/FilterComponent';
+
 import type { FieldConfig } from '@/types/types';
 
 const formSchema = yup.object({
@@ -86,16 +86,24 @@ const existingPostData: FormValues = {
 
 export default function PostForm() {
   const sampleChartData = [
-    { name: 'Jan', value: 30 },
-    { name: 'Feb', value: 45 },
-    { name: 'Mar', value: 28 },
-    { name: 'Apr', value: 60 },
-    { name: 'May', value: 40 },
-  ];
+    { name: 'jan', value: 30 },
+    { name: 'feb', value: 45 },
+    { name: 'mar', value: 20 },
+    { name: 'apr', value: 10 },
+    { name: 'may', value: 25 },
+    { name: 'jun', value: 30 },
+    { name: 'jul', value: 40 },
+    { name: 'aug', value: 50 },
+    { name: 'sep', value: 60 },
+    { name: 'oct', value: 70 },
+    { name: 'nov', value: 80 },
+    { name: 'dec', value: 90 },
+  ]
+
 
   // Toggle between 'create' and 'update' demo
   const [mode, setMode] = useState<'create' | 'update'>('create');
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  // const [theme, setTheme] = useState<'light' | 'dark'>('light');
 
   function onSubmit(values: FormValues) {
     console.log(`[${mode.toUpperCase()}] Form submitted with:`, values);
@@ -110,7 +118,7 @@ export default function PostForm() {
   return (
     <div className="w-full max-w-4xl mx-auto px-4">
       {/* Theme toggle */}
-      <div className="flex items-center gap-2 mb-4">
+      {/* <div className="flex items-center gap-2 mb-4">
         <span className="text-sm text-white/70">Theme:</span>
         <button
           onClick={() => setTheme(prev => (prev === 'light' ? 'dark' : 'light'))}
@@ -118,24 +126,18 @@ export default function PostForm() {
         >
           {theme === 'light' ? 'Dark' : 'Light'}
         </button>
-      </div>
+      </div> */}
       {/* Demo mode switcher */}
       <div className="flex gap-3 mb-6">
         <button
           onClick={() => setMode('create')}
-          className={`px-4 py-2 rounded text-sm font-medium transition-colors ${mode === 'create'
-            ? 'bg-primary text-primary-foreground'
-            : 'bg-muted text-muted-foreground hover:bg-accent'
-            }`}
+          className={`px-4 py-2 rounded text-sm font-medium transition-colors ${mode === 'create' ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-accent'}`}
         >
           Create Mode
         </button>
         <button
           onClick={() => setMode('update')}
-          className={`px-4 py-2 rounded text-sm font-medium transition-colors ${mode === 'update'
-            ? 'bg-primary text-primary-foreground'
-            : 'bg-muted text-muted-foreground hover:bg-accent'
-            }`}
+          className={`px-4 py-2 rounded text-sm font-medium transition-colors ${mode === 'update' ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-accent'}`}
         >
           Update Mode
         </button>
@@ -163,12 +165,32 @@ export default function PostForm() {
             : 'Edit the details below to update the existing post.'
         }
       />
-      {/* Chart Demo Section */}
+      {/* Table Demo Section */}
       <div className="mt-8 space-y-8">
-        <h2 className="text-xl font-semibold text-white/90 mb-4">Chart Demo</h2>
-        <LineChart data={sampleChartData} title="Sample Line Chart" theme={theme} />
-        <BarChart data={sampleChartData} title="Sample Bar Chart" theme={theme} />
-        <PieChart data={sampleChartData} title="Sample Pie Chart" theme={theme} />
+        <h2 className="text-xl font-semibold text-white/90 mb-4">Post List</h2>
+        <Barchart data={sampleChartData} title="Sample Bar Chart" />
+        <h2 className="text-xl font-semibold text-white/90 mb-4">Post List</h2>
+        <FilterComponent
+          data={[
+            { id: 1, title: 'Getting Started with React', category: 'technology', status: 'Published' },
+            { id: 2, title: 'Advanced TypeScript', category: 'technology', status: 'Draft' },
+            { id: 3, title: 'UI Design Principles', category: 'design', status: 'Published' },
+            { id: 4, title: 'Marketing Strategies', category: 'business', status: 'Archived' },
+          ]}
+          columns={[
+            { header: 'ID', accessor: 'id' },
+            { header: 'Title', accessor: 'title' },
+            { header: 'Category', accessor: 'category' },
+            { header: 'Status', accessor: 'status' },
+          ]}
+          filterOptions={[
+            { label: 'Technology', value: 'technology' },
+            { label: 'Design', value: 'design' },
+            { label: 'Business', value: 'business' },
+          ]}
+          filterKey="category"
+          caption="Filter and search through the existing posts."
+        />
       </div>
     </div>
   );

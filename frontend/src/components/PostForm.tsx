@@ -2,6 +2,9 @@
 import * as yup from 'yup';
 import { useState } from 'react';
 import { DynamicForm } from '@/components/FormComponent/Form';
+import BarChart from '@/components/Charts/barchart';
+import LineChart from '@/components/Charts/linechart';
+import PieChart from '@/components/Charts/piechart';
 import type { FieldConfig } from '@/types/types';
 
 const formSchema = yup.object({
@@ -82,8 +85,17 @@ const existingPostData: FormValues = {
 };
 
 export default function PostForm() {
+  const sampleChartData = [
+    { name: 'Jan', value: 30 },
+    { name: 'Feb', value: 45 },
+    { name: 'Mar', value: 28 },
+    { name: 'Apr', value: 60 },
+    { name: 'May', value: 40 },
+  ];
+
   // Toggle between 'create' and 'update' demo
   const [mode, setMode] = useState<'create' | 'update'>('create');
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
 
   function onSubmit(values: FormValues) {
     console.log(`[${mode.toUpperCase()}] Form submitted with:`, values);
@@ -97,6 +109,16 @@ export default function PostForm() {
 
   return (
     <div className="w-full max-w-4xl mx-auto px-4">
+      {/* Theme toggle */}
+      <div className="flex items-center gap-2 mb-4">
+        <span className="text-sm text-white/70">Theme:</span>
+        <button
+          onClick={() => setTheme(prev => (prev === 'light' ? 'dark' : 'light'))}
+          className="px-3 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 transition-colors"
+        >
+          {theme === 'light' ? 'Dark' : 'Light'}
+        </button>
+      </div>
       {/* Demo mode switcher */}
       <div className="flex gap-3 mb-6">
         <button
@@ -141,6 +163,13 @@ export default function PostForm() {
             : 'Edit the details below to update the existing post.'
         }
       />
+      {/* Chart Demo Section */}
+      <div className="mt-8 space-y-8">
+        <h2 className="text-xl font-semibold text-white/90 mb-4">Chart Demo</h2>
+        <LineChart data={sampleChartData} title="Sample Line Chart" theme={theme} />
+        <BarChart data={sampleChartData} title="Sample Bar Chart" theme={theme} />
+        <PieChart data={sampleChartData} title="Sample Pie Chart" theme={theme} />
+      </div>
     </div>
   );
 }

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{title}}</title>
+    <style>
+      body {
+        background: #f6f8fa;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        color: #222;
+      }
+      .main-container {
+        max-width: 600px;
+        margin: 32px auto;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+        overflow: hidden;
+      }
+      .header {
+        background: linear-gradient(90deg, #005baa 0%, #3a8dde 100%);
+        padding: 32px 0 24px 0;
+        text-align: center;
+        position: relative;
+      }
+      .header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+      }
+      .company-badge {
+        background: #fff;
+        display: inline-block;
+        padding: 24px 48px;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        margin-bottom: 16px;
+        border: 2px solid #e3f2fd;
+      }
+      .company-name {
+        color: #005baa;
+        font-size: 2em;
+        font-weight: 700;
+        margin: 0;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      .header-title {
+        color: #fff;
+        font-size: 1.7em;
+        font-weight: 600;
+        margin: 8px 0 0 0;
+        letter-spacing: 0.5px;
+      }
+      .header-subtitle {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.95em;
+        margin: 8px 0 0 0;
+      }
+      .divider {
+        border: none;
+        border-top: 1px solid #eaeaea;
+        margin: 0 32px;
+      }
+      .info-bar {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 16px 32px;
+        color: white;
+        text-align: center;
+      }
+      .info-bar-content {
+        display: inline-block;
+        margin: 0 15px;
+        font-size: 0.9em;
+      }
+      .info-bar-content strong {
+        font-weight: 600;
+      }
+      .content {
+        padding: 32px 32px 24px 32px;
+        min-height: 120px;
+        font-size: 1.08em;
+        line-height: 1.7;
+      }
+      .greeting-section {
+        margin-bottom: 24px;
+      }
+      .greeting-section p {
+        font-size: 1.1em;
+        color: #333;
+      }
+      .sender-info {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        border: 2px solid #90caf9;
+        border-radius: 10px;
+        padding: 20px 24px;
+        margin: 24px 0;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0, 91, 170, 0.15);
+      }
+      .sender-info-label {
+        color: #0277bd;
+        font-size: 0.9em;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+      .sender-info strong {
+        color: #01579b;
+        font-size: 1.4em;
+        display: block;
+        margin-top: 8px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 700;
+      }
+      .message-meta {
+        background: #f8f9fa;
+        border-left: 4px solid #667eea;
+        padding: 12px 16px;
+        margin: 20px 0;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      .message-meta-item {
+        display: inline-block;
+        margin-right: 20px;
+        color: #555;
+      }
+      .message-meta-item strong {
+        color: #333;
+      }
+      .message-box {
+        background: #ffffff;
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        padding: 24px;
+        margin: 24px 0;
+        border-left: 5px solid #005baa;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        line-height: 1.8;
+      }
+      .message-box h3 {
+        color: #005baa;
+        margin: 0 0 16px 0;
+        font-size: 1.2em;
+        border-bottom: 2px solid #e3f2fd;
+        padding-bottom: 8px;
+      }
+      .btn-container {
+        text-align: center;
+        margin: 28px 0;
+        padding: 24px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 10px;
+        border: 2px dashed #cbd5e0;
+      }
+      .btn-label {
+        color: #495057;
+        font-size: 0.9em;
+        font-weight: 600;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 14px 36px;
+        margin: 10px 0;
+        background: linear-gradient(90deg, #005baa 0%, #0077cc 100%);
+        color: white !important;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1.05em;
+        box-shadow: 0 4px 12px rgba(0, 91, 170, 0.3);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .info-notice {
+        background: #fff8e1;
+        border: 2px solid #ffecb3;
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin: 24px 0;
+        border-left: 5px solid #ffc107;
+        box-shadow: 0 2px 8px rgba(255, 193, 7, 0.15);
+      }
+      .info-notice strong {
+        color: #f57c00;
+        font-size: 1.05em;
+      }
+      .info-notice p {
+        margin: 8px 0 0 0;
+        color: #795548;
+        line-height: 1.6;
+      }
+      .help-section {
+        background: #f1f8e9;
+        border: 2px solid #c5e1a5;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 24px 0;
+        border-left: 5px solid #8bc34a;
+      }
+      .help-section h4 {
+        color: #558b2f;
+        margin: 0 0 12px 0;
+        font-size: 1.1em;
+      }
+      .help-section p {
+        margin: 8px 0;
+        color: #33691e;
+        line-height: 1.6;
+      }
+      .signature {
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 2px solid #e9ecef;
+      }
+      .signature strong {
+        color: #005baa;
+        font-size: 1.05em;
+      }
+      .footer {
+        background: linear-gradient(135deg, #37474f 0%, #263238 100%);
+        padding: 28px 32px;
+        text-align: center;
+        color: #b0bec5;
+        font-size: 0.95em;
+      }
+      .footer-company {
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 1.1em;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .footer-links {
+        margin: 16px 0;
+        padding: 16px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .footer-link {
+        color: #81d4fa;
+        text-decoration: none;
+        margin: 0 10px;
+        font-size: 0.9em;
+      }
+      .footer-copyright {
+        color: #90a4ae;
+        font-size: 0.85em;
+        margin-top: 12px;
+      }
+      @media (max-width: 650px) {
+        .main-container {
+          max-width: 98vw;
+          margin: 16px auto;
+        }
+        .content,
+        .footer {
+          padding: 20px 16px;
+        }
+        .header {
+          padding: 24px 0 16px 0;
+        }
+        .company-badge {
+          padding: 16px 28px;
+        }
+        .company-name {
+          font-size: 1.5em;
+        }
+        .header-title {
+          font-size: 1.3em;
+        }
+        .divider {
+          margin: 0 16px;
+        }
+        .message-box,
+        .sender-info,
+        .btn-container {
+          padding: 16px;
+        }
+        .info-bar-content {
+          display: block;
+          margin: 8px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-container">
+      <!-- Header with Company Branding -->
+      <div class="header">
+        <div class="company-badge">
+          <h1 class="company-name">{{#if companyName}}{{companyName}}{{else}}Healthcare Portal{{/if}}</h1>
+        </div>
+        < class="header-title">{{title}}</h2>
+        {{#if date}}
+        <p class="header-subtitle">{{date}}</p>
+        {{/if}}
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Main Content -->
+      <div class="content">
+        <!-- Greeting -->
+        <div class="greeting-section">
+          <p>👋 Hello <strong>{{recipientName}}</strong>,</p>
+        </div>
+
+        <!-- Sender Information - Highlighted -->
+        {{#if companyName}}
+        <div class="sender-info">
+          <div class="sender-info-label"> MESSAGE FROM</div>
+          <strong>{{companyName}}</strong>
+        </div>
+        {{/if}}
+
+        <!-- Message Metadata -->
+        {{#if date}}
+        <div class="message-meta">
+          <span class="message-meta-item"> <strong>Date:</strong> {{date}}</span>
+          <span class="message-meta-item"> <strong>Recipient:</strong> {{recipientName}}</span>
+        </div>
+        {{/if}}
+
+        <!-- Message Content -->
+        <div class="message-box">
+          <h3> Message Content</h3>
+          {{messageBody}}
+        </div>
+
+        <!-- Call to Action -->
+        {{#if ctaLink}}
+        <div class="btn-container">
+          <div class="btn-label">⚡ ACTION REQUIRED</div>
+          <a class="btn" href="{{ctaLink}}">{{#if ctaText}}{{ctaText}}{{else}}View Details{{/if}}</a>
+        </div>
+        {{/if}}
+
+        <!-- Important Notice -->
+        {{#if preheader}}
+        <div class="info-notice">
+          <strong>ℹ️ Important Information</strong>
+          <p>{{preheader}}</p>
+        </div>
+        {{/if}}
+
+        <!-- Help Section -->
+        <div class="help-section">
+          <h4>💬 Need Assistance?</h4>
+          <p>If you have any questions or need support, our team is here to help you. Please feel free to reach out to us during business hours: Monday - Friday, 9:00 AM - 5:00 PM.</p>
+        </div>
+
+        <!-- Signature -->
+        <div class="signature">
+          <p>Warm regards,</p>
+          <p><strong>{{#if companyName}}{{companyName}}{{else}}Healthcare Portal{{/if}} Team</strong></p>
+          <p style="color: #666; font-size: 0.95em;">Your trusted communication partner</p>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        <div class="footer-company">
+          {{#if companyName}}{{companyName}}{{else}}Healthcare Portal{{/if}}
+        </div>
+        <div>
+          This is an automated message from our secure communication system.
+          <br />
+          Please do not reply directly to this email.
+        </div>
+        
+        <div class="footer-links">
+          <a href="#" class="footer-link">🏠 Home</a>
+          <span style="color: rgba(255,255,255,0.3);">|</span>
+          <a href="#" class="footer-link">📞 Support</a>
+          <span style="color: rgba(255,255,255,0.3);">|</span>
+          <a href="#" class="footer-link">🔒 Privacy</a>
+          <span style="color: rgba(255,255,255,0.3);">|</span>
+          <a href="#" class="footer-link">📧 Contact</a>
+        </div>
+
+        <div class="footer-copyright">
+          &copy; {{year}} {{#if companyName}}{{companyName}}{{else}}Healthcare Portal{{/if}}. All rights reserved.
+          <br />
+          Professional Communication Platform
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

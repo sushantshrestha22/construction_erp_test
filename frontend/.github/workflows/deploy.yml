@@ -1,0 +1,42 @@
+name: Build and Deploy to cPanel via SFTP
+
+on:
+  push:
+    branches:
+      - main  # Triggers deployment whenever you push or merge to the main branch
+
+jobs:
+  build-and-deploy:
+    name: Build Project and Upload to Server
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Download the source code from your repository
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      # Step 2: Set up Node.js environment
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20  # Matches modern LTS version for optimal compatibility
+          cache: 'npm'      # Enables automatic dependency caching to speed up workflows
+
+      # Step 3: Install dependencies and build production assets
+      - name: Install Dependencies & Build
+        run: |
+          npm i
+          npm run build
+
+      # Step 4: Upload the production-built files to cPanel via SFTP
+      - name: SFTP Upload to cPanel
+        uses: Dylan700/sftp-upload-action@v1.2.3
+        with:
+          server: ${{ secrets.SFTP_SERVER }}
+          username: ${{ secrets.SFTP_USERNAME }}
+          password: ${{ secrets.SFTP_PASSWORD }}
+          
+          # Mapping syntax: Local_Folder/ => Remote_cPanel_Folder/
+          # Change './public_html/' to match your subdomain's folder path
+          uploads: |
+            ./dist/ => ./construction.sapiensiq.com/

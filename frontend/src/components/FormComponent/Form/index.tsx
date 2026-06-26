@@ -201,7 +201,7 @@ export function DynamicForm<T extends FieldValues>({
             )}
             <Button
               type="submit"
-              className="px-8 bg-blue-600 hover:bg-blue-800 text-white transition-colors duration-200"
+              className="px-4 py-2 rounded text-sm font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/90"
             >
               {resolvedSubmitLabel}
             </Button>

@@ -10,7 +10,7 @@ import {
   SWAGGER_ENABLE,
 } from '../core/constants/CONSTANTS';
 
-export async function setupSwagger(app: INestApplication) {
+export function setupSwagger(app: INestApplication) {
   if (!SWAGGER_ENABLE) return;
 
   app.use(cookieParser());

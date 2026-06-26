@@ -24,7 +24,9 @@ export class RolesGuard implements CanActivate {
     }
     const { user } = context.switchToHttp().getRequest();
     if (!user || !user.role) {
-      throw new ForbiddenException('You do not have permission to access this resource');
+      throw new ForbiddenException(
+        'You do not have permission to access this resource',
+      );
     }
     // Check if user has any of the required roles
     // const userRoleNames = user.roles.map((role: any) => role.name);
@@ -33,7 +35,9 @@ export class RolesGuard implements CanActivate {
     // );
     const hasAccess = requiredRoles.includes(user.role);
     if (!hasAccess) {
-      throw new ForbiddenException('You do not have permission to access this resource');
+      throw new ForbiddenException(
+        'You do not have permission to access this resource',
+      );
     }
     return true;
   }

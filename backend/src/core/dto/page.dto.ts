@@ -1,5 +1,5 @@
-import { ApiProperty } from "@nestjs/swagger";
-import { PageMetaDto } from "./pagemeta.dto";
+import { ApiProperty } from '@nestjs/swagger';
+import { PageMetaDto } from './pagemeta.dto';
 
 export class PageDto<T> {
   @ApiProperty({ isArray: true })

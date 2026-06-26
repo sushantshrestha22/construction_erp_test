@@ -12,7 +12,6 @@ import { Repository } from 'typeorm';
 import { AuditLog } from '../../audit-logs/entities/audit-log.entity';
 import { AuditLogService } from '../../audit-logs/audit-logs.service';
 
-
 // Decorator to mark routes for activity logging
 export function LogAudit(description?: string): MethodDecorator {
   return (_target, _propertyKey, descriptor: PropertyDescriptor) => {

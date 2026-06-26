@@ -181,7 +181,7 @@ export class AuthService {
     }
   }
 
-  async signOut(res: Response) {
+   signOut(res: Response) {
     res.clearCookie('access_token', this.cookieOptions);
     res.clearCookie('refresh_token', this.cookieOptions);
     return { message: 'Logged out successfully' };

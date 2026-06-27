@@ -30,10 +30,11 @@ jobs:
 
       # Step 4: Upload the production-built files to cPanel via SFTP
       - name: SFTP Upload to CPanel
-        uses: Dylan700/sftp-upload-action@v1.2.3
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
         with:
           server: ${{ secrets.SFTP_SERVER }}
           username: ${{ secrets.SFTP_USERNAME }}
           password: ${{ secrets.SFTP_PASSWORD }}
-          uploads: |
-            ./frontend/dist/ => ./construction.sapiensiq.com/
+          local_path: './frontend/dist/*'
+          remote_path: './construction.sapiensiq.com'
+          sftp_only: true

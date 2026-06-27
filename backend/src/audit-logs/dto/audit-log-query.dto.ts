@@ -9,7 +9,6 @@ import {
 import { QueryDto } from '../../core/dto/query.dto';
 import { HttpRequestMethods } from '../../core/types/fieldsEnum.types';
 
-
 export class AuditLogQueryDto extends QueryDto {
   @ApiPropertyOptional({ description: 'Filter logs by user ID' })
   @IsOptional()

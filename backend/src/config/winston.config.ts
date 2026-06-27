@@ -30,12 +30,14 @@ export const winstonConfig: winston.LoggerOptions = {
 
     // Console — only in development
     ...(process.env.NODE_ENV !== 'production'
-      ? [new winston.transports.Console({
-          format: winston.format.combine(
-            winston.format.colorize(),
-            winston.format.simple(),
-          ),
-        })]
+      ? [
+          new winston.transports.Console({
+            format: winston.format.combine(
+              winston.format.colorize(),
+              winston.format.simple(),
+            ),
+          }),
+        ]
       : []),
   ],
 };

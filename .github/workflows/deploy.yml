@@ -20,15 +20,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20  # Matches modern LTS version for optimal compatibility
-    env:
-
 
       # Step 3: Install dependencies and build production assets
       - name: Install Dependencies & Build
         working-directory: ./frontend
         run: |
           npm install
-            npm run build
+          npm run build
 
       # Step 4: Upload the production-built files to cPanel via SFTP
       - name: SFTP Upload to CPanel
@@ -38,4 +36,4 @@ jobs:
           username: ${{ secrets.SFTP_USERNAME }}
           password: ${{ secrets.SFTP_PASSWORD }}
           uploads: |
-            ./frontend/dist/ => ./public_html/
+            ./frontend/dist/ = ./public_html/

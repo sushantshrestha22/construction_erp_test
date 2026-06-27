@@ -20,7 +20,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20  # Matches modern LTS version for optimal compatibility
-          cache: 'npm'      # Enables automatic dependency caching to speed up workflows
+
 
       # Step 3: Install dependencies and build production assets
       - name: Install Dependencies & Build

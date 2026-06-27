@@ -25,7 +25,7 @@ jobs:
       # Step 3: Install dependencies and build production assets
       - name: Install Dependencies & Build
         run: |
-          npm i
+          npm install
           npm run build
 
       # Step 4: Upload the production-built files to cPanel via SFTP
@@ -39,4 +39,4 @@ jobs:
           # Mapping syntax: Local_Folder/ => Remote_cPanel_Folder/
           # Change './public_html/' to match your subdomain's folder path
           uploads: |
-            ./dist/ => ./construction.sapiensiq.com/
+              ./frontend/dist/ => ./public_html/

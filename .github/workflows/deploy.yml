@@ -36,4 +36,4 @@ jobs:
           username: ${{ secrets.SFTP_USERNAME }}
           password: ${{ secrets.SFTP_PASSWORD }}
           uploads: |
-            ./frontend/dist/ = ./public_html/
+            ./frontend/dist/ => ./construction.sapiensiq.com/

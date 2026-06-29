@@ -4,6 +4,6 @@ export function ApiController(
   path?: string,
   options?: ControllerOptions,
 ): ClassDecorator {
-  const fullPath = path ? `api/${path}` : 'api';
+  const fullPath = path ? `api/v1/${path}` : 'api/v1';
   return Controller({ ...(options || {}), path: fullPath });
 }

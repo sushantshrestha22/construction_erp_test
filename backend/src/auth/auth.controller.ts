@@ -1,5 +1,4 @@
 import {
-  Controller,
   Post,
   Body,
   HttpCode,
@@ -18,8 +17,9 @@ import { ResetPasswordDto } from './dto/reset-password.dto';
 import { PasswordChangeRequestDto } from './dto/change-password.dto';
 import type { Response } from 'express';
 import { Cookies } from '../core/decorators/cookies.decorator';
+import { ApiController } from '../core/decorators/api-controller.decorator';
 
-@Controller('auth')
+@ApiController('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 

@@ -1,4 +1,4 @@
-export const SWAGGER_API_ROOT = 'api/docs';
+export const SWAGGER_API_ROOT = 'api/v1/docs';
 export const SWAGGER_API_NAME = 'Starter Kit API';
 export const SWAGGER_API_DESCRIPTION =
   'API documentation for Starter Kit, a NestJS boilerplate project.';

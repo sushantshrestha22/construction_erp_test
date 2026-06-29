@@ -1,5 +1,5 @@
 {
-  "name": "nest-starter-kit-v1",
+  "name": "vehicle-tracking",
   "version": "0.0.1",
   "description": "",
   "author": "",
@@ -7,7 +7,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "build": "nest build",
-    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"libs/**/*.ts\"",
     "start": "nest start",
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
@@ -19,12 +19,12 @@
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json",
     "typeorm": "ts-node -r tsconfig-paths/register node_modules/typeorm/cli.js",
-    "migration:generate": "npm run typeorm -- migration:generate ./src/database/migrations/InitialMigration -d src/database/db.config.ts",
+    "migration:generate": "npm run typeorm -- migration:generate ./apps/main-api/src/common/database/migrations/InitialMigration -d ./apps/main-api/src/common/database/db.config.ts",
     "migration:create": "npm run typeorm -- migration:create",
-    "migration:up": "npm run typeorm -- migration:run -d src/database/db.config.ts",
-    "migration:down": "npm run typeorm -- migration:revert -d src/database/db.config.ts",
-    "seed": "ts-node -r tsconfig-paths/register ./src/database/seeder/seed.ts",
-    "roleseed": "ts-node -r tsconfig-paths/register ./src/role/seeder/roles.seeder.ts"
+    "migration:up": "npm run typeorm -- migration:run -d apps/main-api/src/common/database/db.config.ts",
+    "migration:down": "npm run typeorm -- migration:revert -d ./apps/main-api/src/common/database/db.config.ts",
+    "seed": "ts-node -r tsconfig-paths/register ./apps/main-api/src/common/database/seeder/seed.ts",
+    "roleseed": "ts-node -r tsconfig-paths/register ./libs/core/src/role/seeder/roles.seeder.ts"
   },
   "dependencies": {
     "@nestjs-modules/mailer": "^2.3.4",
@@ -91,7 +91,7 @@
       "json",
       "ts"
     ],
-    "rootDir": "src",
+    "rootDir": ".",
     "testRegex": ".*\\.spec\\.ts$",
     "transform": {
       "^.+\\.(t|j)s$": "ts-jest"
@@ -99,7 +99,15 @@
     "collectCoverageFrom": [
       "**/*.(t|j)s"
     ],
-    "coverageDirectory": "../coverage",
-    "testEnvironment": "node"
+    "coverageDirectory": "./coverage",
+    "testEnvironment": "node",
+    "roots": [
+      "<rootDir>/src/",
+      "<rootDir>/libs/"
+    ],
+    "moduleNameMapper": {
+      "^@app/core(|/.*)$": "<rootDir>/libs/core/src/$1",
+      "^@app/vehicle-tracking(|/.*)$": "<rootDir>/libs/vehicle-tracking/src/$1"
+    }
   }
 }
